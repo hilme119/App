@@ -6,7 +6,9 @@ class Car {
   final double _discount = 0.15;
   double _totalPrice = 0;
 
-  Car(this._carID, this._carName, this._carType, this._carPrice);
+  Car(this._carID, this._carName, this._carType, this._carPrice) {
+    _totalPrice = _carPrice - (_carPrice * _discount);
+  }
 
   void setId(int id) {
     _carID = id;
@@ -32,7 +34,7 @@ class Car {
     print("نوع السيارة: $_carType");
     print("سعر السيارة قبل الخصم: $_carPrice");
     print("قيمة الخصم: $_discount");
-    print("السعر بعد الخصم: $_totalPrice");
+    print("السعر بعد الخصم: ${getTotalPrice()}");
     print("------------------------------------------");
   }
 }
